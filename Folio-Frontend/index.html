@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWuW Library | Book reservations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="wrapper top">
+            <a class="brand" href="#catalog">
+                <img src="images/book.png" width="40" alt="">SWuW
+            </a>
+            <nav>
+                <ul>
+                    <li><a class="current" href="#catalog">Catalog</a></li>
+                    <li><a href="#reservations">My reservations <span id="count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <section id="catalog">
+            <div class="banner">
+                <h1>Find your next <em>read.</em></h1>
+                <p>Browse the library and reserve a book for pickup.</p>
+                <form id="search">
+                    <label for="query"><img src="images/search.png" width="19" alt="Search by title or author"></label>
+                    <input id="query" type="search" placeholder="Search by title or author">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <div class="heading">
+                <h2>Browse books</h2>
+                <output id="results" aria-live="polite" for="query available"></output>
+                <button type="button" id="clear" class="link hidden">Clear filters</button>
+            </div>
+            <div class="filters">
+                <ul id="categories">
+                    <li><button class="selected">All books</button></li>
+                    <li><button>Fantasy</button></li>
+                    <li><button>Manga</button></li>
+                    <li><button>Mythology</button></li>
+                </ul>
+                <label for="available">
+                    <input type="checkbox" id="available"> Available only
+                </label>
+            </div>
+            <div id="books"></div>
+            <p id="empty" class="notice hidden">No matching books. Try another title or clear the filters.</p>
+        </section>
+
+        <section id="pickup" class="hidden">
+            <a href="#catalog" class="back">Back to catalog</a>
+            <h1 id="form-title">Reserve a book</h1>
+            <div class="panel">
+                <article class="summary">
+                    <img class="cover" id="chosen-cover" src="images/berserk.png" alt="">
+                    <div>
+                        <p id="chosen-category"></p>
+                        <h2 id="chosen-title"></h2>
+                        <p id="chosen-author"></p>
+                        <a class="edition" id="editions" target="_blank" rel="noopener">Find editions on Open Library</a>
+                        <button type="button" class="link" id="github">Open Library on GitHub</button>
+                        <p id="profile" aria-live="polite"></p>
+                    </div>
+                </article>
+                <form id="reserve">
+                    <label for="reader">Pickup name</label>
+                    <input type="text" id="reader" maxlength="45" placeholder="Enter your name" required>
+                    <label for="desk">Pickup desk</label>
+                    <select id="desk" required>
+                        <option value="">Choose a desk</option>
+                        <option>Main Library</option>
+                        <option>Science Library</option>
+                    </select>
+                    <p id="error" hidden>Enter a pickup name. Spaces alone are not enough.</p>
+                    <button type="submit" id="confirm">Confirm reservation</button>
+                    <button type="button" id="discard" class="link">Cancel</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="reservations" class="hidden">
+            <a href="#catalog" class="back">Back to catalog</a>
+            <h1>My reservations</h1>
+            <p id="message" class="notice hidden"></p>
+            <div id="no-reservations">
+                <h2>No reservations yet</h2>
+                <p>Choose an available book from the catalog to reserve it.</p>
+                <a class="button" href="#catalog">Browse books</a>
+            </div>
+            <div id="list" class="hidden">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Pickup name</th>
+                            <th>Pickup desk</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrapper">
+        <strong>Folio Library</strong>
+        <span>This demo clears reservations when you reload the page.</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
